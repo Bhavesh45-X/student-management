@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>📚 Student Information Management System</h1>
+            <p class="subtitle">Manage student records efficiently</p>
+        </header>
+
+        <!-- Message Container for notifications -->
+        <div id="messageContainer" class="message-container"></div>
+
+        <!-- Main Content Grid -->
+        <div class="content-wrapper">
+            <!-- Left Section: Form -->
+            <div class="form-section">
+                <h2>Add/Edit Student</h2>
+                <form id="studentForm" class="student-form">
+                    <div class="form-group">
+                        <label for="name">Student Name *</label>
+                        <input type="text" id="name" placeholder="Enter student name" autocomplete="off" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number / ID *</label>
+                        <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="className">Class / Course *</label>
+                        <select id="className" class="form-select" required>
+                            <option value="" disabled selected>Select class...</option>
+                            <option value="10th Grade">10th Grade</option>
+                            <option value="11th Grade">11th Grade</option>
+                            <option value="12th Grade">12th Grade</option>
+                            <option value="BCA">BCA</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="MBA">MBA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" placeholder="Enter age" min="5" max="60" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number *</label>
+                        <input type="tel" id="contactNumber" placeholder="Enter contact number" required>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
+                        <button type="reset" id="resetBtn" class="btn btn-secondary">Clear</button>
+                        <button type="button" id="cancelBtn" class="btn btn-danger" style="display: none;">Cancel Edit</button>
+                    </div>
+                    <input type="hidden" id="editId">
+                </form>
+            </div>
+
+            <!-- Right Section: Controls and Table -->
+            <div class="table-section">
+                <!-- Search and Filter Controls -->
+                <div class="controls-section">
+                    <h2>Student Records</h2>
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <input type="text" id="searchInput" placeholder="🔍 Search by name or ID..." class="search-box">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="filterClass">Filter by Class:</label>
+                            <select id="filterClass" class="filter-select">
+                                <option value="">All Classes</option>
+                                <option value="10th Grade">10th Grade</option>
+                                <option value="11th Grade">11th Grade</option>
+                                <option value="12th Grade">12th Grade</option>
+                                <option value="BCA">BCA</option>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="MBA">MBA</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="sortBy">Sort by:</label>
+                            <select id="sortBy" class="sort-select">
+                                <option value="name">Name (A-Z)</option>
+                                <option value="nameDesc">Name (Z-A)</option>
+                                <option value="rollNumber">Roll Number</option>
+                                <option value="age">Age</option>
+                            </select>
+                        </div>
+
+                        <button id="clearFiltersBtn" class="btn btn-small">Clear All Filters</button>
+                    </div>
+
+                    <div class="stats">
+                        <span>Total Students: <strong id="totalCount">0</strong></span>
+                        <span>Showing: <strong id="displayCount">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Students Table -->
+                <div class="table-wrapper">
+                    <table id="studentsTable" class="students-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Roll Number</th>
+                                <th>Class</th>
+                                <th>Age</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr class="empty-state">
+                                <td colspan="7">No students found. Add a new student to get started! 👨‍🎓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Export/Import Data -->
+                <div class="data-actions">
+                    <button id="exportBtn" class="btn btn-small">📥 Export Data (JSON)</button>
+                    <button id="exportExcelBtn" class="btn btn-small btn-excel">📊 Export to Excel</button>
+                    <button id="importBtn" class="btn btn-small">📤 Import Data</button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                    <button id="clearAllBtn" class="btn btn-danger-small">🗑️ Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for confirmation -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p id="confirmMessage">Are you sure?</p>
+            <div class="modal-buttons">
+                <button id="confirmYes" class="btn btn-danger">Yes, Delete</button>
+                <button id="confirmNo" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SheetJS Library for Excel Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
